@@ -5,7 +5,7 @@ HAProxy is a small but powerfull reverse proxy, and allows for loadbalancing bet
 
 #### How to configure haproxy package on pfSense
 
-1. Configuring the general settings.
+1. [[Configuring the general settings.]]
 2. Scenario that will be used in below examples.
 3. Single frontend serving multiple different domains using http.
 4. HTTPS for multiple domains using SNI from 1 frontend
@@ -15,11 +15,11 @@ HAProxy is a small but powerfull reverse proxy, and allows for loadbalancing bet
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
 If for some case haproxy does not run, connections could get served by the pfSense webgui. Which is in my opinion not supposed to be accessible directly from the internet. (Disabling the webgui-redirect on port 80 in pfSense advanced settings also helps avoid confusion.)
 
-#### 1. Configuring the general settings.
+#### Configuring the general settings.
 It is required to enable the package, and configure the total number of connections that haproxy will accept in a single process.
 I adviced to configure a local stats port, this allows to use the integrated haproxy stats directly from the pfSense webgui.
 
-#### 2. Scenario that will be used in below examples.
+#### Scenario that will be used in below examples.
 In each of the scenarios below i will asume that you have a domain name yourdomain.tld and serveral subdomains pointing to the pfSense wan-ip or perhaps a secondary ipalias or carpip.
 The examples will asume that the follow subdomains will be used for seperate webapplications running on seperate webservers:
 * www.yourdomain.tld
@@ -30,9 +30,9 @@ The examples will asume that the follow subdomains will be used for seperate web
 
 For each of these domains 1 or more servers will be used to serve each website. The exeption is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
 
-#### 3. Single frontend serving multiple different domains using http.
+#### Single frontend serving multiple different domains using http.
 
-#### 4. HTTPS for multiple domains using SNI from 1 frontend
+#### HTTPS for multiple domains using SNI from 1 frontend
 Haproxy can use SNI to read the requested destination domain from a ssl-handshake, this allows haproxy to direct traffic for different domains to correct backend.
 
 * Create a backend for each domain you want to be handled by a seperate group of servers.
@@ -50,5 +50,5 @@ Repeat above steps for the other domains change the acl name and value according
 * Create a firewall rules to allow access to the frontends that haproxy should serve. In this case we should configure on the firewall/rules/wan page the access from any source and any source-port should be allowed to wan:ip 443.
 * Ready to test connections from the outside
 
-#### 5. HTTPS for multiple backend using offloading from 1 frontend
+#### HTTPS for multiple backend using offloading from 1 frontend
 Haproxy can offload / decrypt https traffic on the frontend. For this it is required to load the certificates including the psk and intermediate certifcate into pfSense.
