@@ -13,6 +13,7 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 4. [HTTPS for multiple domains using SNI from 1 frontend](.#https-for-multiple-domains-using-sni-from-1-frontend)
 5. [HTTPS for multiple backend using offloading from 1 frontend](.#https-for-multiple-backend-using-offloading-from-1-frontend)
 6. [Troubleshooting](#troubleshooting)
+7. [Configuration file.](#configuration-file)
 
 ## General note.
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
@@ -81,3 +82,6 @@ If the servers are shown in red there are a few things to check.
 * Does the server work properly when accessed directly by a browser?
 * What is error shown in the LastChk column, this might indicate a unreachable server. (L4 connection failure) or a problem with the ssl-layer (L6 error) in which case certificate settings should be checked.
 * If there is a L7 problem it could be that the healthcheck needs to be changed to include a host header, or use HEAD or GET instead of OPTIONS to perform the check.
+
+### Configuration file.
+After applying the configuration changes the contents of the config file can be found at the bottom of the config tab, there are one or two links for the haproxy configuration files depending if there where errors validating the configuration.
