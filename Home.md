@@ -12,6 +12,7 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 3. [Single frontend serving multiple different domains using http.](.#single-frontend-serving-multiple-different-domains-using-http)
 4. [HTTPS for multiple domains using SNI from 1 frontend](.#https-for-multiple-domains-using-sni-from-1-frontend)
 5. [HTTPS for multiple backend using offloading from 1 frontend](.#https-for-multiple-backend-using-offloading-from-1-frontend)
+6. [Troubleshooting](#troubleshooting)
 
 ## General note.
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
@@ -68,3 +69,15 @@ Haproxy can offload / decrypt https traffic on the frontend. For this it is requ
 * Use acl's with host-matches fill in the domain forum.yourdomain.tld
 * Configure action 'Use backend' configure the backend 'forum'
 * In the SSLoffloading section choose the 'Certificate' previously imported into the certificate manager.
+
+### Troubleshooting
+For troubleshooting the stats page is a good first location to check if all backend servers are shown as 'up'.
+If not done so before configure the 'Internal stats port' on the settings tab to enable the stats pages.
+Check that servers are all shown in 'green' colors.
+
+If the servers are shown in the color gray then no healthcheck is defined. If possible i always configure a healthcheck for all servers so that haproxy will be aware and can send email alerts when a server go's down.
+
+If the servers are shown in red there are a few things to check.
+* Does the server work properly when accessed directly by a browser?
+* What is error shown in the LastChk column, this might indicate a unreachable server. (L4 connection failure) or a problem with the ssl-layer (L6 error) in which case certificate settings should be checked.
+* If there is a L7 problem it could be that the healthcheck needs to be changed to include a host header, or use HEAD or GET instead of OPTIONS to perform the check.
