@@ -7,11 +7,11 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 
 #### How to configure haproxy package on pfSense
 
-1. [Configuring the general settings.](.#configuring-the-general-settings)
-2. [Scenario that will be used in below examples.](.#scenario-that-will-be-used-in-below-examples)
-3. [Single frontend serving multiple different domains using http.](.#single-frontend-serving-multiple-different-domains-using-http)
-4. [HTTPS for multiple domains using SNI from 1 frontend](.#https-for-multiple-domains-using-sni-from-1-frontend)
-5. [HTTPS for multiple backend using offloading from 1 frontend](.#https-for-multiple-backend-using-offloading-from-1-frontend)
+1. [Configuring the general settings.](#configuring-the-general-settings)
+2. [Scenario that will be used in below examples.](#scenario-that-will-be-used-in-below-examples)
+3. [Single frontend serving multiple different domains using http.](#single-frontend-serving-multiple-different-domains-using-http)
+4. [HTTPS for multiple domains using SNI from 1 frontend](#https-for-multiple-domains-using-sni-from-1-frontend)
+5. [HTTPS for multiple backend using offloading from 1 frontend](#https-for-multiple-backend-using-offloading-from-1-frontend)
 6. [Troubleshooting](#troubleshooting)
 7. [Configuration file.](#configuration-file)
 
