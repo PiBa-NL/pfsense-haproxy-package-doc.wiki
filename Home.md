@@ -1,15 +1,17 @@
 ### First draft... Lets see what it looks like..
 
 ## Intro
-HAProxy is a small but powerfull reverse proxy, and allows for loadbalancing between multiple (web)servers, but also acl (Access Control Lists) allow for selecting a specific backend or action depending on flexible criteria. And though many features are available through the created webgui, lots more are only available as 'advanced settings' which can be added into several places into the webgui. For all possible options please look at the official HAProxy documentation.
+Purpose of this little wiki is to show hwo to configure some of the most requested haproxy configuration options within the pfSense haproxy package.
+
+HAProxy is a small but powerful reverse proxy, and allows for loadbalancing between multiple (web)servers, but also acl (Access Control Lists) allow for selecting a specific backend or action depending on flexible criteria. And though many features are available through the created webgui, lots more are only available as 'advanced settings' which can be added into several places into the webgui. For all possible options please look at the official HAProxy documentation.
 
 #### How to configure haproxy package on pfSense
 
 1. [Configuring the general settings.](.#configuring-the-general-settings)
-2. Scenario that will be used in below examples.
-3. Single frontend serving multiple different domains using http.
-4. HTTPS for multiple domains using SNI from 1 frontend
-5. HTTPS for multiple backend using offloading from 1 frontend
+2. [Scenario that will be used in below examples.](.#scenario-that-will-be-used-in-below-examples)
+3. [Single frontend serving multiple different domains using http.](.#single-frontend-serving-multiple-different-domains-using-http)
+4. [HTTPS for multiple domains using SNI from 1 frontend](.#https-for-multiple-domains-using-sni-from-1-frontend)
+5. [HTTPS for multiple backend using offloading from 1 frontend](.#https-for-multiple-backend-using-offloading-from-1-frontend)
 
 ## General note.
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
