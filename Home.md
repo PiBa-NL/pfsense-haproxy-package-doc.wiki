@@ -21,16 +21,17 @@ If for some case haproxy does not run, connections could get served by the pfSen
 It is required to enable the package, and configure the total number of connections that haproxy will accept in a single process.
 I adviced to configure a local stats port, this allows to use the integrated haproxy stats directly from the pfSense webgui.
 
+
 #### Scenario that will be used in below examples.
-In each of the scenarios below i will asume that you have a domain name yourdomain.tld and serveral subdomains pointing to the pfSense wan-ip or perhaps a secondary ipalias or carpip.
-The examples will asume that the follow subdomains will be used for seperate webapplications running on seperate webservers:
+In each of the scenarios below i will assume that you have a domain name yourdomain.tld and serveral sub-domains pointing to the pfSense wan-ip or perhaps a secondary ipalias or carpip.
+The examples will assume that the follow sub-domains will be used for separate webapplications running on separate webservers:
 * www.yourdomain.tld
 * forum.yourdomain.tld
 * support.yourdomain.tld
 * portal.yourdomain.tld
 * ssh.yourdomain.tld
 
-For each of these domains 1 or more servers will be used to serve each website. The exeption is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
+For each of these domains 1 or more servers will be used to serve each website. The exception is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
 
 #### Single frontend serving multiple different domains using http.
 
@@ -54,3 +55,16 @@ Repeat above steps for the other domains change the acl name and value according
 
 #### HTTPS for multiple backend using offloading from 1 frontend
 Haproxy can offload / decrypt https traffic on the frontend. For this it is required to load the certificates including the psk and intermediate certifcate into pfSense.
+
+* Load server certificate and its private key (decrypted) into the pfSense certificate manager.
+* Load intermediate certificate into certificate manager CA tab. (if applicable)
+* Load CA certificate into certificate manager CA tab. (required for OCSP-stapling to work)
+* Configure backend 'www' with server address: 192.168.0.101: port 443 and ssl checkbox checked
+* Configure backend 'forum' with  server address: 192.168.0.102: port 443 and ssl checkbox checked
+* Configure frontend 'websites' as following:
+* Listen address: wan-adress  port: 443  ssloffloading: yes
+* Type: http/https(offloading)
+* Configure a default backend: www
+* Use acl's with host-matches fill in the domain forum.yourdomain.tld
+* Configure action 'Use backend' configure the backend 'forum'
+* In the SSLoffloading section choose the 'Certificate' previously imported into the certificate manager.
