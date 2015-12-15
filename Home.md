@@ -1,11 +1,11 @@
 ### First draft... Lets see what it looks like..
 
 ## Intro
-Purpose of this little wiki is to show hwo to configure some of the most requested haproxy configuration options within the pfSense haproxy package.
+Purpose of this little wiki is to show how to configure some of the most requested HAProxy configuration options within the pfSense HAProxy package.
 
 HAProxy is a small but powerful reverse proxy, and allows for loadbalancing between multiple (web)servers, but also acl (Access Control Lists) allow for selecting a specific backend or action depending on flexible criteria. And though many features are available through the created webgui, lots more are only available as 'advanced settings' which can be added into several places into the webgui. For all possible options please look at the official HAProxy documentation.
 
-#### How to configure haproxy package on pfSense
+#### How to configure HAProxy package on pfSense
 
 1. [Configuring the general settings.](#configuring-the-general-settings)
 2. [Scenario that will be used in below examples.](#scenario-that-will-be-used-in-below-examples)
@@ -16,12 +16,12 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 7. [Configuration file.](#configuration-file)
 
 ## General note.
-I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
-If for some case haproxy does not run, connections could get served by the pfSense webgui. Which is in my opinion not supposed to be accessible directly from the internet. (Disabling the webgui-redirect on port 80 in pfSense advanced settings also helps avoid confusion.)
+I strongly recommend that the webgui of pfSense will be configured on a different port that those that HAProxy will listen on. As you will likely want to have HAProxy listen on 80 and or 443 those ports will need to be opened in the firewall.
+If for some case HAProxy does not run, connections could get served by the pfSense webgui. Which is in my opinion not supposed to be accessible directly from the internet. (Disabling the webgui-redirect on port 80 in pfSense advanced settings also helps avoid confusion.)
 
 #### Configuring the general settings.
-It is required to enable the package, and configure the total number of connections that haproxy will accept in a single process.
-I adviced to configure a local stats port, this allows to use the integrated haproxy stats directly from the pfSense webgui.
+It is required to enable the package, and configure the total number of connections that HAProxy will accept in a single process.
+I advise to configure a local stats port, this allows to use the integrated HAProxy stats directly from the pfSense webgui.
 
 
 #### Scenario that will be used in below examples.
