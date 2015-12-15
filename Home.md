@@ -5,7 +5,7 @@ HAProxy is a small but powerfull reverse proxy, and allows for loadbalancing bet
 
 #### How to configure haproxy package on pfSense
 
-1. [[Configuring the general settings.|.#configuring-the-general-settings]]
+1. [[Configuring the general settings.|configuring-the-general-settings]]
 2. Scenario that will be used in below examples.
 3. Single frontend serving multiple different domains using http.
 4. HTTPS for multiple domains using SNI from 1 frontend
@@ -15,7 +15,7 @@ HAProxy is a small but powerfull reverse proxy, and allows for loadbalancing bet
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that haproxy will listen on. As you will likely want to have haproxy listen on 80 and or 443 those ports will need to be opened in the firewall.
 If for some case haproxy does not run, connections could get served by the pfSense webgui. Which is in my opinion not supposed to be accessible directly from the internet. (Disabling the webgui-redirect on port 80 in pfSense advanced settings also helps avoid confusion.)
 
-#### Configuring the general settings.
+#### [Configuring the general settings].
 It is required to enable the package, and configure the total number of connections that haproxy will accept in a single process.
 I adviced to configure a local stats port, this allows to use the integrated haproxy stats directly from the pfSense webgui.
 
