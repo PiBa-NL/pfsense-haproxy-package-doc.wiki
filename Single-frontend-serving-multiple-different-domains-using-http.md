@@ -9,6 +9,8 @@ Backends the place to start, add a backend, and configure the servers and ports 
 Frontends need to be added that will listen for incomming connections, and will forward users to the default-backend or a specific backend determined by the acl and action rules.
 
 ![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Frontends.png)
+
+The 3 backends in this example configuration are used from two (shared)frontends, basically they could all be used from 1 frontend, or be split over 3 frontends it depends a little what configuration is convenient for your purposes. Since 'actions' where introduced these are my preferred way to configure it all from 1 frontend.
 First frontend:
 ![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/HAProxy%20Frontend%20Edit%20-%20default%20+%20mail.png)
 Second frontend:
