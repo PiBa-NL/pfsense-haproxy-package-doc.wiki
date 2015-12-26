@@ -7,9 +7,10 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 
 #### How to configure HAProxy package on pfSense
 
+
 1. [Configuring the general settings.](#configuring-the-general-settings)
 2. [Scenario that will be used in below examples.](#scenario-that-will-be-used-in-below-examples)
-3. [Single frontend serving multiple different domains using http.](#single-frontend-serving-multiple-different-domains-using-http)
+3. [Single frontend serving multiple different domains using http.](Single-frontend-serving-multiple-different-domains-using-http)
 4. [HTTPS for multiple domains using SNI from 1 frontend](#https-for-multiple-domains-using-sni-from-1-frontend)
 5. [HTTPS for multiple backend using offloading from 1 frontend](#https-for-multiple-backend-using-offloading-from-1-frontend)
 6. [Troubleshooting](#troubleshooting)
@@ -35,22 +36,6 @@ The examples will assume that the follow sub-domains will be used for separate w
 * ssh.yourdomain.tld
 
 For each of these domains 1 or more servers will be used to serve each website. The exception is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
-
-#### Single frontend serving multiple different domains using http.
-Settings:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Settings.png)
-
-Frontends:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Frontends.png)
-First frontend:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/HAProxy%20Frontend%20Edit%20-%20default%20+%20mail.png)
-Second frontend:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/HAProxy%20Frontend%20Edit%20-%20forum.png)
-Backends:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Backend%20server%20pools.png)
-
-Templates:
-![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Templates.png)
 
 #### HTTPS for multiple domains using SNI from 1 frontend
 Haproxy can use SNI to read the requested destination domain from a ssl-handshake, this allows haproxy to direct traffic for different domains to correct backend.
