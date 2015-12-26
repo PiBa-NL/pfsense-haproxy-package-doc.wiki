@@ -1,4 +1,4 @@
-### First draft... Lets see what it looks like..
+# HAProxy pfSense package, howto
 
 ## Intro
 Purpose of this little wiki is to show how to configure some of the most requested HAProxy configuration options within the pfSense HAProxy package.
