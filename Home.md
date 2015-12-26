@@ -36,8 +36,10 @@ The examples will assume that the follow sub-domains will be used for separate w
 For each of these domains 1 or more servers will be used to serve each website. The exception is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
 
 #### Single frontend serving multiple different domains using http.
-
+img1
 ![](./wiki_images/Services%20HAProxy%20Frontends.png)
+img2
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Frontends.png)
 
 #### HTTPS for multiple domains using SNI from 1 frontend
 Haproxy can use SNI to read the requested destination domain from a ssl-handshake, this allows haproxy to direct traffic for different domains to correct backend.
