@@ -90,12 +90,12 @@ After applying the configuration changes the contents of the config file can be 
 ### References.
 Below some useful links from the official HAProxy project:
 
-http://www.haproxy.org/#docs
-http://cbonte.github.io/haproxy-dconv/ HTML configuration documentation
-http://discourse.haproxy.org/ Example configurations
-Lua scripting api:
-http://www.arpalert.org/haproxy-api.html lua
-http://www.arpalert.org/src/haproxy-lua-api/1.6/ lua
-http://www.arpalert.org/src/haproxy-lua-api/1.7dev/ lua
+http://www.haproxy.org/#docs  
+http://cbonte.github.io/haproxy-dconv/ HTML configuration documentation  
+http://discourse.haproxy.org/ Example configurations  
+Lua scripting api:  
+http://www.arpalert.org/haproxy-api.html lua  
+http://www.arpalert.org/src/haproxy-lua-api/1.6/ lua  
+http://www.arpalert.org/src/haproxy-lua-api/1.7dev/ lua  
 
 
