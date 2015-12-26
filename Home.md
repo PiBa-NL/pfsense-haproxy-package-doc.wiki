@@ -37,7 +37,7 @@ For each of these domains 1 or more servers will be used to serve each website. 
 
 #### Single frontend serving multiple different domains using http.
 
-![](/wiki_images/Services%20HAProxy%20Frontends.png)
+![](./wiki_images/Services%20HAProxy%20Frontends.png)
 
 #### HTTPS for multiple domains using SNI from 1 frontend
 Haproxy can use SNI to read the requested destination domain from a ssl-handshake, this allows haproxy to direct traffic for different domains to correct backend.
