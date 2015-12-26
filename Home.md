@@ -14,6 +14,7 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 5. [HTTPS for multiple backend using offloading from 1 frontend](#https-for-multiple-backend-using-offloading-from-1-frontend)
 6. [Troubleshooting](#troubleshooting)
 7. [Configuration file.](#configuration-file)
+8. [References.](#references)
 
 ## General note.
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that HAProxy will listen on. As you will likely want to have HAProxy listen on 80 and or 443 those ports will need to be opened in the firewall.
@@ -36,10 +37,20 @@ The examples will assume that the follow sub-domains will be used for separate w
 For each of these domains 1 or more servers will be used to serve each website. The exception is the ssh.yourdomain.tld where only a ssh server is listening on port 22.
 
 #### Single frontend serving multiple different domains using http.
-img1
-![](./wiki_images/Services%20HAProxy%20Frontends.png)
-img2
+Settings:
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Settings.png)
+
+Frontends:
 ![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Frontends.png)
+First frontend:
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/HAProxy%20Frontend%20Edit%20-%20default%20+%20mail.png)
+Second frontend:
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/HAProxy%20Frontend%20Edit%20-%20forum.png)
+Backends:
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Backend%20server%20pools.png)
+
+Templates:
+![](https://raw.githubusercontent.com/wiki/PiBa-NL/pfsense-haproxy-package-doc/wiki_images/Services%20HAProxy%20Templates.png)
 
 #### HTTPS for multiple domains using SNI from 1 frontend
 Haproxy can use SNI to read the requested destination domain from a ssl-handshake, this allows haproxy to direct traffic for different domains to correct backend.
@@ -89,3 +100,17 @@ If the servers are shown in red there are a few things to check.
 
 ### Configuration file.
 After applying the configuration changes the contents of the config file can be found at the bottom of the config tab, there are one or two links for the haproxy configuration files depending if there where errors validating the configuration.
+
+
+### References.
+Below some useful links from the official HAProxy project:
+
+http://www.haproxy.org/#docs
+http://cbonte.github.io/haproxy-dconv/ HTML configuration documentation
+http://discourse.haproxy.org/ Example configurations
+Lua scripting api:
+http://www.arpalert.org/haproxy-api.html lua
+http://www.arpalert.org/src/haproxy-lua-api/1.6/ lua
+http://www.arpalert.org/src/haproxy-lua-api/1.7dev/ lua
+
+
