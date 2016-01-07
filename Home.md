@@ -5,17 +5,20 @@ Purpose of this little wiki is to show how to configure some of the most request
 
 HAProxy is a small but powerful reverse proxy, and allows for loadbalancing between multiple (web)servers, but also acl (Access Control Lists) allow for selecting a specific backend or action depending on flexible criteria. And though many features are available through the created webgui, lots more are only available as 'advanced settings' which can be added into several places into the webgui. For all possible options please look at the official HAProxy documentation.
 
+
 #### How to configure HAProxy package on pfSense
+##### Sub pages:
+1. [Single frontend serving multiple different domains using http.](Single-frontend-serving-multiple-different-domains-using-http)
+2. [Serving multiple domains over http/https using SNI and offloading on pfSense 2.3.](pfsense_2_3_haproxy_sni_plus_offloading_backends)
 
-
+##### Chapters in this page:
 1. [Configuring the general settings.](#configuring-the-general-settings)
 2. [Scenario that will be used in below examples.](#scenario-that-will-be-used-in-below-examples)
-3. [Single frontend serving multiple different domains using http.](Single-frontend-serving-multiple-different-domains-using-http)
-4. [HTTPS for multiple domains using SNI from 1 frontend](#https-for-multiple-domains-using-sni-from-1-frontend)
-5. [HTTPS for multiple backend using offloading from 1 frontend](#https-for-multiple-backend-using-offloading-from-1-frontend)
-6. [Troubleshooting](#troubleshooting)
-7. [Configuration file.](#configuration-file)
-8. [References.](#references)
+3. [HTTPS for multiple domains using SNI from 1 frontend](#https-for-multiple-domains-using-sni-from-1-frontend)
+4. [HTTPS for multiple backend using offloading from 1 frontend](#https-for-multiple-backend-using-offloading-from-1-frontend)
+5. [Troubleshooting](#troubleshooting)
+6. [Configuration file.](#configuration-file)
+7. [References.](#references)
 
 ## General note.
 I strongly recommend that the webgui of pfSense will be configured on a different port that those that HAProxy will listen on. As you will likely want to have HAProxy listen on 80 and or 443 those ports will need to be opened in the firewall.
