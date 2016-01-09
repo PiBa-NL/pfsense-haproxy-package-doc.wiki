@@ -26,7 +26,7 @@ For configuring the healthcheck the following options should be accepted by most
 If the backend requires authentication another option could be to change the url to a different page that does not need authentication, perhaps specifically added to the webserver for this purpose. 
 	`option httpchk GET /healthcheck.php`
 Or accept that authentication error  as the 'valid' result.
-	`http-check expect status 404`
+	`http-check expect status 401`
 
 ### Syslogs
 If all backend server are 'up' in the stats but 'sometimes' users are reporting problems then logging is important to configure and collect.
