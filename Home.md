@@ -10,6 +10,8 @@ HAProxy is a small but powerful reverse proxy, and allows for loadbalancing betw
 ##### Sub pages:
 1. [Single frontend serving multiple different domains using http.](Single-frontend-serving-multiple-different-domains-using-http)
 2. [Serving multiple domains over http/https using SNI and offloading on pfSense 2.3.](pfsense_2_3_haproxy_sni_plus_offloading_backends)
+3. [Troubleshooting](haproxy_troubleshooting)
+4. [How to let the webserver know what IP the client connected from.](haproxy_pass_clientip_to_webserver)
 
 ##### Chapters in this page:
 1. [Configuring the general settings.](#configuring-the-general-settings)
